@@ -341,10 +341,10 @@ window.LangContext = React.createContext({ lang: 'es', setLang: () => {}, t: win
 
 window.LangProvider = ({ children }) => {
   const [lang, setLang] = React.useState(() => {
-    try { return localStorage.getItem('caudal-lang') || 'es'; } catch (e) { return 'es'; }
+    try { return localStorage.getItem('ordenclaro-lang') || 'es'; } catch (e) { return 'es'; }
   });
   React.useEffect(() => {
-    try { localStorage.setItem('caudal-lang', lang); } catch (e) {}
+    try { localStorage.setItem('ordenclaro-lang', lang); } catch (e) {}
     document.documentElement.lang = lang;
   }, [lang]);
   const value = React.useMemo(() => ({ lang, setLang, t: window.I18N[lang] }), [lang]);
